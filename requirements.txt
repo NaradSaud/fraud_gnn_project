@@ -8,3 +8,7 @@ xgboost==3.4.1           # the strongest table model
 
 # iteration 2: settings from the .env file
 python-dotenv==1.2.1     # reads the .env file
+
+# iteration 3: data ingestion
+pymongo==4.15.5          # talks to MongoDB
+numpy==2.3.5             # fast number calculations
