@@ -2,6 +2,7 @@
 from collections.abc import Callable
 from dataclasses import dataclass
 
+from fraud_detection.evaluation.explainability import run_explainability
 from fraud_detection.evaluation.statistical_tests import run_statistical_tests
 from fraud_detection.experiments.first_checks import (check_neural_models,
                                                       check_table_models)
@@ -35,4 +36,5 @@ STAGES = {
     "graph-designs": Stage(run_graph_designs),
     "graph-features": Stage(run_graph_feature_experiment),
     "statistics": Stage(run_statistical_tests),
+    "explain": Stage(run_explainability),
 }
