@@ -1,0 +1,18 @@
+# Starts MongoDB on your computer: docker compose up -d mongodb
+services:
+  mongodb:
+    image: mongo:7
+    environment:
+      # these values come from the .env file
+      MONGO_INITDB_ROOT_USERNAME: ${MONGODB_USER:?set MONGODB_USER in .env}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGODB_PASSWORD:?set MONGODB_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:27017:27017"      # only your own computer can connect
+    volumes:
+      - mongodb_data:/data/db        # keeps the data when the container stops
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+
+volumes:
+  mongodb_data:

@@ -1,0 +1,38 @@
+"""Every choice of the project in one place.
+
+Values that differ between computers (passwords, addresses) come from the .env file.
+Values that belong to the research (split, seeds) are written here.
+"""
+import os
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+# settings.py is in fraud_detection/common, so the project folder is 3 levels up
+PROJECT_FOLDER = Path(__file__).resolve().parents[2]
+
+# Read the .env file. Real environment variables win if both exist.
+load_dotenv(PROJECT_FOLDER / ".env")
+
+# ---------------------------------------------------------------- quick trial
+# With QUICK_ROWS=50000 the whole program runs in minutes instead of hours.
+QUICK_ROWS = int(os.environ.get("QUICK_ROWS", "0"))
+
+# ---------------------------------------------------------------- data source
+DATA_SOURCE = os.environ.get("DATA_SOURCE", "mongodb")         # "mongodb" or "csv"
+KAGGLE_INPUT_FOLDER = Path("/kaggle/input")
+LOCAL_DATA_FOLDER = PROJECT_FOLDER / "data"
+
+# ---------------------------------------------------------------- MongoDB
+MONGODB_URL = os.environ.get("MONGODB_URL", "mongodb://localhost:27017")
+MONGODB_DATABASE = os.environ.get("MONGODB_DATABASE", "fraud_detection")
+if QUICK_ROWS:
+    # quick trials use their own database, so they can't damage the real data
+    MONGODB_DATABASE += "_quick"
+
+ROWS_PER_DATABASE_BATCH = 5_000      # how many rows travel to MongoDB together
+MAXIMUM_REJECTED_SHARE = 0.01        # stop if more than 1% of the rows are bad
+
+# ---------------------------------------------------------------- results
+# quick trials also use their own folder, so results never mix
+OUTPUT_FOLDER = PROJECT_FOLDER / ("outputs_quick" if QUICK_ROWS else "outputs")

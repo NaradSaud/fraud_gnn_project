@@ -1,0 +1,8 @@
+# Tools for you as the developer. The program itself runs without them.
+# Install everything with: pip install -r requirements-development.txt
+
+-r requirements.txt      # first install all packages of the program
+
+pytest==9.0.2            # runs the tests
+ruff==0.14.10            # checks the code style
+pre-commit==4.5.1        # runs both before every git commit
