@@ -4,6 +4,7 @@ from dataclasses import dataclass
 
 from fraud_detection.experiments.first_checks import (check_neural_models,
                                                       check_table_models)
+from fraud_detection.experiments.graph_features import run_graph_feature_experiment
 from fraud_detection.experiments.hyperparameter_tuning import tune_all_models
 from fraud_detection.experiments.main_comparison import (run_graph_designs,
                                                          run_main_comparison)
@@ -31,4 +32,5 @@ STAGES = {
     "tune": Stage(tune_all_models),
     "compare": Stage(run_main_comparison),
     "graph-designs": Stage(run_graph_designs),
+    "graph-features": Stage(run_graph_feature_experiment),
 }
