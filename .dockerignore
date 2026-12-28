@@ -1,0 +1,6 @@
+.env
+.git
+.venv
+data
+outputs
+outputs_quick

@@ -12,6 +12,8 @@ from fraud_detection.experiments.main_comparison import (run_graph_designs,
                                                          run_main_comparison)
 from fraud_detection.experiments.results_report import create_report
 from fraud_detection.ingestion.load_csv_to_mongodb import ingest_training_data
+from fraud_detection.prediction.predict_new_transactions import (
+    ingest_new_transactions, predict_new_transactions)
 from fraud_detection.preparation.data_exploration import explore
 
 
@@ -39,4 +41,8 @@ STAGES = {
     "statistics": Stage(run_statistical_tests),
     "explain": Stage(run_explainability),
     "report": Stage(create_report),
+    "ingest-new": Stage(ingest_new_transactions, needs_prepared_data=False,
+                        is_part_of_all=False),
+    "predict": Stage(predict_new_transactions, needs_prepared_data=False,
+                     is_part_of_all=False),
 }

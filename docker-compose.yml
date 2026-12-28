@@ -1,4 +1,5 @@
-# Starts MongoDB on your computer: docker compose up -d mongodb
+# MongoDB only:        docker compose up -d mongodb
+# The whole pipeline:  docker compose run --rm pipeline all
 services:
   mongodb:
     image: mongo:7
@@ -13,6 +14,20 @@ services:
     healthcheck:
       test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
       interval: 10s
+
+  pipeline:
+    build: .
+    profiles: ["pipeline"]           # starts only when you ask for it
+    environment:
+      # inside Docker the address is "mongodb", not "localhost"
+      MONGODB_URL: mongodb://${MONGODB_USER}:${MONGODB_PASSWORD}@mongodb:27017/?authSource=admin
+      QUICK_ROWS: ${QUICK_ROWS:-0}
+    volumes:
+      - ./data:/app/data:ro          # read only: the program can't change the files
+      - ./outputs:/app/outputs
+      - ./outputs_quick:/app/outputs_quick
+    depends_on:
+      mongodb: {condition: service_healthy}
 
 volumes:
   mongodb_data:
