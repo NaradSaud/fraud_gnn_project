@@ -6,6 +6,7 @@ import time
 
 from fraud_detection.common.errors import ProjectError
 from fraud_detection.common.logging_setup import set_up_logging
+from fraud_detection.common.run_manifest import write_manifest
 from fraud_detection.stages import STAGES
 
 logger = logging.getLogger("main")
@@ -50,6 +51,7 @@ def main() -> int:
         stage_names = [chosen_stage]
 
     try:
+        write_manifest(stage_names, log_file)
         for stage_name in stage_names:
             run_stage(stage_name)
     except KeyboardInterrupt:
