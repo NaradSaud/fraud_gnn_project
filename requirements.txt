@@ -1,0 +1,22 @@
+# The packages that the program needs, with exact versions.
+# Install them with: pip install -r requirements.txt
+
+# iteration 1: first experiment
+pandas==2.3.3            # tables
+scikit-learn==1.6.1      # Logistic Regression, Random Forest, measures
+xgboost==3.4.1           # the strongest table model
+
+# iteration 2: settings from the .env file
+python-dotenv==1.2.1     # reads the .env file
+
+# iteration 3: data ingestion
+pymongo==4.15.5          # talks to MongoDB
+numpy==2.3.5             # fast number calculations
+
+# iteration 4: data preparation
+pyarrow==22.0.0          # fast file format for tables (parquet)
+matplotlib==3.10.8       # charts
+joblib==1.5.3            # saves Python objects to disk
+
+# iteration 7: neural models
+torch==2.11.0            # neural networks

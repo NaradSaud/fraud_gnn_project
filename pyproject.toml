@@ -1,0 +1,9 @@
+# Settings of the tools. The packages are in requirements.txt.
+
+[tool.pytest.ini_options]
+pythonpath = ["."]      # lets the tests import fraud_detection
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 90
+lint.select = ["E", "F", "W", "B"]

@@ -1,0 +1,33 @@
+# MongoDB only:        docker compose up -d mongodb
+# The whole pipeline:  docker compose run --rm pipeline all
+services:
+  mongodb:
+    image: mongo:7
+    environment:
+      # these values come from the .env file
+      MONGO_INITDB_ROOT_USERNAME: ${MONGODB_USER:?set MONGODB_USER in .env}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGODB_PASSWORD:?set MONGODB_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:27017:27017"      # only your own computer can connect
+    volumes:
+      - mongodb_data:/data/db        # keeps the data when the container stops
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+
+  pipeline:
+    build: .
+    profiles: ["pipeline"]           # starts only when you ask for it
+    environment:
+      # inside Docker the address is "mongodb", not "localhost"
+      MONGODB_URL: mongodb://${MONGODB_USER}:${MONGODB_PASSWORD}@mongodb:27017/?authSource=admin
+      QUICK_ROWS: ${QUICK_ROWS:-0}
+    volumes:
+      - ./data:/app/data:ro          # read only: the program can't change the files
+      - ./outputs:/app/outputs
+      - ./outputs_quick:/app/outputs_quick
+    depends_on:
+      mongodb: {condition: service_healthy}
+
+volumes:
+  mongodb_data:
