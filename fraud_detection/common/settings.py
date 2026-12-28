@@ -53,3 +53,13 @@ LINK_KEYS = {
     "card_and_email": ["card1", "P_emaildomain"],
 }
 NEIGHBOURS_PER_KEY = 5               # link to the 5 most recent earlier ones
+
+# ---------------------------------------------------------------- neural models
+BATCH_SIZE = 2048                    # transactions per learning step
+MAXIMUM_EPOCHS = 60                  # one epoch = every training row seen once
+PATIENCE_IN_EPOCHS = 8               # stop after this many epochs without improvement
+DROPOUT_RATE = 0.3                   # share of units that are switched off in training
+WEIGHT_DECAY = 1e-5                  # keeps the weights small
+
+# ---------------------------------------------------------------- repeated runs
+RANDOM_SEEDS = [42, 43, 44]          # each model is trained once with each seed

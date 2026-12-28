@@ -17,3 +17,6 @@ numpy==2.3.5             # fast number calculations
 pyarrow==22.0.0          # fast file format for tables (parquet)
 matplotlib==3.10.8       # charts
 joblib==1.5.3            # saves Python objects to disk
+
+# iteration 7: neural models
+torch==2.11.0            # neural networks

@@ -2,7 +2,8 @@
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from fraud_detection.experiments.first_checks import check_table_models
+from fraud_detection.experiments.first_checks import (check_neural_models,
+                                                      check_table_models)
 from fraud_detection.ingestion.load_csv_to_mongodb import ingest_training_data
 from fraud_detection.preparation.data_exploration import explore
 
@@ -23,4 +24,5 @@ STAGES = {
     "explore": Stage(explore, needs_prepared_data=False),
     "prepare": Stage(do_nothing),
     "check-tables": Stage(check_table_models, is_part_of_all=False),
+    "check-networks": Stage(check_neural_models, is_part_of_all=False),
 }
