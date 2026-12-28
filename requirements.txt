@@ -1,0 +1,7 @@
+# The packages that the program needs, with exact versions.
+# Install them with: pip install -r requirements.txt
+
+# iteration 1: first experiment
+pandas==2.3.3            # tables
+scikit-learn==1.6.1      # Logistic Regression, Random Forest, measures
+xgboost==3.4.1           # the strongest table model
