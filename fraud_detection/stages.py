@@ -10,6 +10,7 @@ from fraud_detection.experiments.graph_features import run_graph_feature_experim
 from fraud_detection.experiments.hyperparameter_tuning import tune_all_models
 from fraud_detection.experiments.main_comparison import (run_graph_designs,
                                                          run_main_comparison)
+from fraud_detection.experiments.results_report import create_report
 from fraud_detection.ingestion.load_csv_to_mongodb import ingest_training_data
 from fraud_detection.preparation.data_exploration import explore
 
@@ -37,4 +38,5 @@ STAGES = {
     "graph-features": Stage(run_graph_feature_experiment),
     "statistics": Stage(run_statistical_tests),
     "explain": Stage(run_explainability),
+    "report": Stage(create_report),
 }
