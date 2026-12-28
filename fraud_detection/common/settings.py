@@ -36,3 +36,12 @@ MAXIMUM_REJECTED_SHARE = 0.01        # stop if more than 1% of the rows are bad
 # ---------------------------------------------------------------- results
 # quick trials also use their own folder, so results never mix
 OUTPUT_FOLDER = PROJECT_FOLDER / ("outputs_quick" if QUICK_ROWS else "outputs")
+
+# ---------------------------------------------------------------- time split
+TRAINING_SHARE = 0.70
+VALIDATION_SHARE = 0.10              # the remaining 20% is the test period
+
+# ---------------------------------------------------------------- features
+MAXIMUM_EMPTY_SHARE = 0.90           # drop columns with more empty cells than this
+FILL_VALUE_FOR_RANDOM_FOREST = -999
+LARGEST_SCALED_VALUE = 10            # limit extreme values for the neural models

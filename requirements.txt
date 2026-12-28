@@ -12,3 +12,8 @@ python-dotenv==1.2.1     # reads the .env file
 # iteration 3: data ingestion
 pymongo==4.15.5          # talks to MongoDB
 numpy==2.3.5             # fast number calculations
+
+# iteration 4: data preparation
+pyarrow==22.0.0          # fast file format for tables (parquet)
+matplotlib==3.10.8       # charts
+joblib==1.5.3            # saves Python objects to disk

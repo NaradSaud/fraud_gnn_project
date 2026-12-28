@@ -3,6 +3,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 
 from fraud_detection.ingestion.load_csv_to_mongodb import ingest_training_data
+from fraud_detection.preparation.data_exploration import explore
 
 
 @dataclass
@@ -12,6 +13,12 @@ class Stage:
     is_part_of_all: bool = True        # does "python main.py all" include it?
 
 
+def do_nothing(prepared_data) -> None:
+    """The stage "prepare" only needs the prepared data to be built and saved."""
+
+
 STAGES = {
     "ingest": Stage(ingest_training_data, needs_prepared_data=False),
+    "explore": Stage(explore, needs_prepared_data=False),
+    "prepare": Stage(do_nothing),
 }
