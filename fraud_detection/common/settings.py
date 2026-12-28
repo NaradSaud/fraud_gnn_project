@@ -45,3 +45,11 @@ VALIDATION_SHARE = 0.10              # the remaining 20% is the test period
 MAXIMUM_EMPTY_SHARE = 0.90           # drop columns with more empty cells than this
 FILL_VALUE_FOR_RANDOM_FOREST = -999
 LARGEST_SCALED_VALUE = 10            # limit extreme values for the neural models
+
+# ---------------------------------------------------------------- graph
+# Two transactions are linked when they share ALL columns of a key.
+LINK_KEYS = {
+    "card_identity": ["card1", "card2", "card3", "card5", "addr1"],
+    "card_and_email": ["card1", "P_emaildomain"],
+}
+NEIGHBOURS_PER_KEY = 5               # link to the 5 most recent earlier ones
